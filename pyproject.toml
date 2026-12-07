@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ambient-sync"
+version = "0.2.0"
+description = "Modular ambient light and AI agent peripheral status sync for Linux/KDE."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PyQt6>=6.5"]
+home-assistant = ["requests>=2.31"]
+x11 = ["mss>=9.0"]
+all = ["PyQt6>=6.5", "requests>=2.31", "mss>=9.0"]
+
+[project.scripts]
+ambient-sync = "ambient_sync.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ambient_sync*"]
