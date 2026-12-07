@@ -1,10 +1,9 @@
-"""Tests for ambient_sync.outputs.home_assistant."""
+"""Tests for kde_ha_ambient.home_assistant."""
 
 import unittest
 
-from ambient_sync.config import HomeAssistantConfig
-from ambient_sync.models import SyncContext
-from ambient_sync.outputs.home_assistant import HomeAssistantLightOutput
+from kde_ha_ambient.config import HomeAssistantConfig
+from kde_ha_ambient.home_assistant import HomeAssistantLightOutput
 
 
 class _FakeSender:
@@ -35,19 +34,14 @@ class HomeAssistantOutputTests(unittest.TestCase):
         )
         out = HomeAssistantLightOutput(cfg, sender=sender)
 
-        ctx = SyncContext(mode="agy", screen_rgb=(100.0, 100.0, 100.0), has_screen_sample=True)
-        out.update(ctx, now_tick=1.0)
+        out.update((100.0, 100.0, 100.0), True, now_tick=1.0)
         self.assertEqual(len(sender.sent), 1)
-        # Pastel: 100*0.75 + 240*0.25 = 135, 135, 136
         self.assertEqual(sender.sent[0], (135, 135, 136, 0.5))
 
-        # Too soon -> gated by dispatch_interval_sec
-        ctx2 = SyncContext(mode="agy", screen_rgb=(0.0, 0.0, 0.0), has_screen_sample=True)
-        out.update(ctx2, now_tick=1.2)
+        out.update((0.0, 0.0, 0.0), True, now_tick=1.2)
         self.assertEqual(len(sender.sent), 1)
 
-        # After dispatch interval and enough delta -> sends
-        out.update(ctx2, now_tick=2.0)
+        out.update((0.0, 0.0, 0.0), True, now_tick=2.0)
         self.assertEqual(len(sender.sent), 2)
 
         out.on_wake()

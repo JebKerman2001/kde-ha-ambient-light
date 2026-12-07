@@ -1,7 +1,7 @@
-# Copy to ~/.config/ambient-sync/config.toml and adjust for your hardware.
+# Copy to ~/.config/kde-ha-ambient/config.toml and adjust for your Home Assistant setup.
 
 [home_assistant]
-enabled = false
+enabled = true
 url = "http://homeassistant.local:8123"
 token = "YOUR_LONG_LIVED_ACCESS_TOKEN"
 entity_id = "light.ambient_strip"
@@ -12,30 +12,5 @@ color_threshold = 8
 transition_sec = 0.5
 
 [screen]
-enabled = true
 sample_interval_sec = 0.5
 output_name = "auto"
-
-[agents]
-enabled = true
-waiting_debounce_ms = 700
-notification_timeout_sec = 15
-stale_agent_timeout_sec = 45
-local_stale_timeout_sec = 390
-
-[llama_server]
-enabled = true
-url = "http://127.0.0.1:8080"
-poll_active_sec = 0.25
-poll_loaded_sec = 0.5
-poll_idle_sec = 1.5
-poll_unreachable_sec = 5.0
-
-[k104_keyboard]
-enabled = true
-base_color = [255, 255, 255]
-refresh_interval_sec = 3.0
-neon_keys = ["num+", "numenter"]
-argon_carbon_keys = ["num0"]
-hydrogen_keys = ["numlock", "num/", "num*", "num-"]
-local_keys = ["num1", "num2", "num3", "num4", "num5", "num6", "num7", "num8", "num9", "num."]

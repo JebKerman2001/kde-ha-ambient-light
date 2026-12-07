@@ -3,21 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ambient-sync"
+name = "kde-ha-ambient-light"
 version = "0.2.0"
-description = "Modular ambient light and AI agent peripheral status sync for Linux/KDE."
+description = "KDE Wayland/X11 ambient screen-color sync for Home Assistant RGB light strips."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["requests>=2.31", "PyQt6>=6.5"]
 
 [project.optional-dependencies]
-gui = ["PyQt6>=6.5"]
-home-assistant = ["requests>=2.31"]
 x11 = ["mss>=9.0"]
-all = ["PyQt6>=6.5", "requests>=2.31", "mss>=9.0"]
 
 [project.scripts]
-ambient-sync = "ambient_sync.cli:main"
+kde-ha-ambient = "kde_ha_ambient.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["ambient_sync*"]
+include = ["kde_ha_ambient*"]

@@ -1,6 +1,4 @@
-"""Entrypoint for `python -m ambient_sync`."""
-
-import sys
+"""Entrypoint for `python -m kde_ha_ambient`."""
 
 from .cli import main
 

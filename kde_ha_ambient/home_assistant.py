@@ -13,12 +13,12 @@ from collections import deque
 
 import requests
 
-from ..config import HomeAssistantConfig
-from ..models import IDLE_RGB, SyncContext
+from .config import HomeAssistantConfig
 
 log = logging.getLogger(__name__)
 
 TICK_INTERVAL_SEC = 0.1
+IDLE_RGB = (240, 235, 225)
 
 
 def turn_off_home_assistant(cfg: HomeAssistantConfig, timeout: float = 2.0) -> None:
@@ -115,7 +115,7 @@ class LightSender:
 
 
 class HomeAssistantLightOutput:
-    """Output sink driving a Home Assistant RGB light entity from screen color."""
+    """Drives a Home Assistant RGB light entity from sampled screen color."""
 
     name = "home_assistant"
 
@@ -155,21 +155,30 @@ class HomeAssistantLightOutput:
             self.on_wake()
             self._color_history = deque(maxlen=new_window)
 
-    def compute_target_rgb(self, ctx: SyncContext) -> tuple[float, float, float]:
-        if not ctx.has_screen_sample:
+    def compute_target_rgb(
+        self,
+        screen_rgb: tuple[float, float, float],
+        has_sample: bool,
+    ) -> tuple[float, float, float]:
+        if not has_sample:
             return float(IDLE_RGB[0]), float(IDLE_RGB[1]), float(IDLE_RGB[2])
-        raw_r, raw_g, raw_b = ctx.screen_rgb
+        raw_r, raw_g, raw_b = screen_rgb
         if self._cfg.pastel:
             raw_r = raw_r * 0.75 + 240.0 * 0.25
             raw_g = raw_g * 0.75 + 240.0 * 0.25
             raw_b = raw_b * 0.75 + 245.0 * 0.25
         return float(raw_r), float(raw_g), float(raw_b)
 
-    def update(self, ctx: SyncContext, now_tick: float | None = None) -> None:
-        if not ctx.has_screen_sample:
+    def update(
+        self,
+        screen_rgb: tuple[float, float, float],
+        has_sample: bool,
+        now_tick: float | None = None,
+    ) -> None:
+        if not has_sample:
             return
 
-        target_r, target_g, target_b = self.compute_target_rgb(ctx)
+        target_r, target_g, target_b = self.compute_target_rgb(screen_rgb, has_sample)
         window_size = self._color_history.maxlen or 1
 
         if not self._color_history:

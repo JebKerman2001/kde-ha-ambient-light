@@ -69,8 +69,8 @@ class PowerManager(QObject):
             reply = iface.call(
                 "Inhibit",
                 "sleep:shutdown",
-                "HA Monitor Sync",
-                "Turn off ambient lights and keyboard RGB",
+                "KDE HA Ambient Light",
+                "Turn off ambient lights before sleep/shutdown",
                 "delay",
             )
             args = reply.arguments()
