@@ -1,9 +1,3 @@
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-dist/
-build/
+/target/
+Cargo.lock
 config.toml
-.pytest_cache/

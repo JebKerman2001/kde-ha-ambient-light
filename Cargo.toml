@@ -1,0 +1,18 @@
+[package]
+name = "kde-ha-ambient-light"
+version = "0.3.0"
+edition = "2021"
+description = "KDE Wayland ambient screen-color sync for Home Assistant RGB light strips."
+
+[[bin]]
+name = "kde-ha-ambient"
+path = "src/main.rs"
+
+[dependencies]
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+ureq = { version = "2", features = ["json"] }
+zbus = "5"
